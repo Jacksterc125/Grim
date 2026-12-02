@@ -279,6 +279,25 @@ public class GrimPlayer implements GrimUser {
     // This variable is for support with test servers that want to be able to disable grim
     // Grim disabler 2022 still working!
     public boolean disableGrim;
+
+    // CherryCraft: short exemption windows for server-driven movement (item perks, dungeon pushes,
+    // MythicMobs skills, GSit crawl/pose). Checks don't flag or set back while one is active.
+    // Written from the server thread, read on netty threads.
+    public volatile long cherryExemptUntil;
+    public volatile boolean cherryExemptHold;
+    public volatile String cherryExemptReason = "";
+
+    public boolean isCherryExempt() {
+        return cherryExemptHold || System.currentTimeMillis() < cherryExemptUntil;
+    }
+
+    public void cherryExempt(long millis, String reason) {
+        long until = System.currentTimeMillis() + millis;
+        if (until > cherryExemptUntil) {
+            cherryExemptUntil = until;
+            cherryExemptReason = reason;
+        }
+    }
     public final @NotNull ArrayDeque<@NotNull Movement> movementThisTick = new ArrayDeque<>(8);
     public final @NotNull List<@NotNull Movement> finalMovementsThisTick = new ObjectArrayList<>();
     public final @NotNull LongSet visitedBlocks = new LongOpenHashSet();

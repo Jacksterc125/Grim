@@ -154,6 +154,7 @@ bukkit {
         "Geyser-Spigot",
         "floodgate",
         "FastLogin",
+        "GSit", // CherryCraft compat hooks GSit crawl/pose events
         "PlaceholderAPI",
         "LuckPerms",
         // Driver holder mods — softdepend so each backend's driver class
