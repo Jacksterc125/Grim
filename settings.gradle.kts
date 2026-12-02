@@ -75,15 +75,18 @@ if (gradle.startParameter.isBuildScan) {
 rootProject.name = "grimac"
 include("common")
 include("bukkit")
-include("fabric")
-include(":fabric:shared")
-include(":fabric:intermediary")
-include(":fabric:intermediary:mc1161")
-include(":fabric:intermediary:mc1171")
-include(":fabric:intermediary:mc1194")
-include(":fabric:intermediary:mc1205")
-include(":fabric:intermediary:mc12111")
-include(":fabric:official")
-include(":fabric:official:mc261")
+// CherryCraft: GRIM_SKIP_FABRIC=1 builds Bukkit only (Fabric loom needs Java 25)
+if (System.getenv("GRIM_SKIP_FABRIC") == null) {
+    include("fabric")
+    include(":fabric:shared")
+    include(":fabric:intermediary")
+    include(":fabric:intermediary:mc1161")
+    include(":fabric:intermediary:mc1171")
+    include(":fabric:intermediary:mc1194")
+    include(":fabric:intermediary:mc1205")
+    include(":fabric:intermediary:mc12111")
+    include(":fabric:official")
+    include(":fabric:official:mc261")
+}
 
 if (file("workspace.gradle.kts").exists()) apply(from = "workspace.gradle.kts")

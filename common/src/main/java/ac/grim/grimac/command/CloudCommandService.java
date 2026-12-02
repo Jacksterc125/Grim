@@ -58,6 +58,7 @@ public class CloudCommandService implements CommandService {
         new GrimVerbose().register(commandManager, commandArguments);
         new GrimVersion().register(commandManager, commandArguments);
         new GrimDump().register(commandManager, commandArguments);
+        new GrimExempt().register(commandManager, commandArguments);
         new GrimBrands().register(commandManager, commandArguments);
         new GrimList().register(commandManager, commandArguments);
         new GrimTestWebhook().register(commandManager, commandArguments);
